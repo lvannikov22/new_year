@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>С Новым Годом!</title>
+  <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Музыка -->
+  <audio id="bgMusic" loop>
+    <source src="/АВВА - Happy New Year.mp3" type="audio/mpeg">
+  </audio>
+  <button id="musicToggle" onclick="toggleMusic()">🔊 Вкл. музыку</button>
+
+  <!-- Снег -->
+  <div class="snowflakes" aria-hidden="true">
+    <div class="snowflake">❅</div>
+    <div class="snowflake">❆</div>
+    <div class="snowflake">❄</div>
+    <div class="snowflake">❅</div>
+    <div class="snowflake">❆</div>
+    <div class="snowflake">❄</div>
+    <div class="snowflake">❅</div>
+    <div class="snowflake">❆</div>
+    <div class="snowflake">❄</div>
+  </div>
+
+  <!-- Ёлка -->
+  <div class="scene-left">
+    <div class="tree-container">
+      <div class="tree">
+        <div class="branch branch-top"></div>
+        <div class="star">★</div>
+        <div class="branch branch-middle"></div>
+        <div class="branch branch-bottom"></div>
+        <div class="trunk"></div>
+        <div class="light light-1"></div>
+        <div class="light light-2"></div>
+        <div class="light light-3"></div>
+        <div class="light light-4"></div>
+        <div class="light light-5"></div>
+        <div class="light light-6"></div>
+        <div class="light light-7"></div>
+        <div class="light light-8"></div>
+      </div>
+      <div class="gifts">
+        <div class="gift gift-1"></div>
+        <div class="gift gift-2"></div>
+        <div class="gift gift-3"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Камин -->
+  <div class="scene-right">
+    <div class="fireplace">
+      <div class="fireplace-shelf">
+        <div class="sock sock-1"></div>
+        <div class="sock sock-2"></div>
+        <div class="sock sock-3"></div>
+      </div>
+      <div class="fireplace-hearth"></div>
+      <div class="fire">
+        <div class="flame flame-1"></div>
+        <div class="flame flame-2"></div>
+        <div class="flame flame-3"></div>
+      </div>
+    </div>
+    <div class="fireplace-smoke">
+      <div class="smoke"></div>
+      <div class="smoke"></div>
+      <div class="smoke"></div>
+    </div>
+  </div>
+
+  <!-- Экран выбора режима -->
+  <div id="mode-screen" class="screen">
+    <h1>С Новым Годом! 🎅</h1>
+    <p>Выберите тип пожелания:</p>
+    <button onclick="showGeneralForm()">Общие пожелания</button>
+    <button onclick="showPersonalList()">Для близкого человека</button>
+  </div>
+
+  <!-- Общая форма -->
+  <div id="input-screen" class="screen" style="display: none;">
+    <h1>Общие пожелания</h1>
+    <p>Введите имя и отчество:</p>
+    <input type="text" id="firstName" placeholder="Имя" />
+    <input type="text" id="patronymic" placeholder="Отчество" />
+    <button onclick="showGeneralWishes()">Получить пожелание</button>
+    <button onclick="backToMode()">Назад</button>
+  </div>
+
+  <!-- Персональный выбор -->
+  <div id="personal-screen" class="screen" style="display: none;">
+    <h1>Для кого пожелание?</h1>
+    <select id="personalSelect">
+      <option value="">— Выберите —</option>
+      <option value="sergey">Сергей</option>
+      <option value="galina">Галина</option>
+      <option value="tatiana">Татьяна</option>
+      <option value="alexander">Александр</option>
+      <option value="anastasia">Анастасия</option>
+    </select>
+    <button onclick="showPersonalWishes()">Получить пожелание</button>
+    <button onclick="backToMode()">Назад</button>
+  </div>
+
+  <!-- Результат -->
+  <div id="wishes-screen" class="screen" style="display: none;">
+    <h1><span id="userName"></span>!</h1>
+    <p id="wishesText"></p>
+    <!-- <p id="signature" class="blurred" onclick="removeBlur()">Сделано мною</p> -->
+    <button onclick="restartAll()">Назад</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

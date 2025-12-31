@@ -1,0 +1,467 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Mountains of Christmas', cursive;
+  background-image: url('https://abrakadabra.fun/uploads/posts/2021-12/1639252513_1-abrakadabra-fun-p-novogodnii-detskii-fon-1.jpg');
+  background-size: cover;
+  background-position: center;
+  background-Attachment: fixed;
+  color: white;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Кнопки */
+.screen button {
+  margin: 8px 4px;
+  padding: 10px 20px;
+  background: linear-gradient(135deg, #d90429, #f72585);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.screen button:hover {
+  transform: scale(1.03);
+}
+
+/* Экраны */
+.screen {
+  background: rgba(0, 0, 0, 0.65);
+  padding: 2rem;
+  border-radius: 20px;
+  box-shadow: 0 0 30px rgba(255, 255, 255, 0.25);
+  max-width: 90%;
+  width: 420px;
+  backdrop-filter: blur(5px);
+  z-index: 10;
+  text-align: center;
+  position: relative;
+}
+
+.screen h1 {
+  font-size: 2.4rem;
+  margin-bottom: 1rem;
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.7);
+}
+
+.screen p {
+  font-size: 1.3rem;
+  margin-bottom: 1.2rem;
+}
+
+input {
+  display: block;
+  width: 90%;
+  padding: 12px;
+  margin: 12px auto;
+  border: 2px solid #f8f9fa;
+  border-radius: 12px;
+  font-size: 18px;
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+  outline: none;
+}
+
+input::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* === ВЫПАДАЮЩИЙ СПИСОК С ЧЁРНЫМ ТЕКСТОМ === */
+select {
+  display: block;
+  width: 90%;
+  padding: 12px 40px 12px 12px;
+  margin: 12px auto;
+  border: 2px solid #ccc;
+  border-radius: 12px;
+  font-size: 18px;
+  background: 
+    white,
+    url("image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23333'%3e%3cpath d='M7 10l5 5 5-5z'/%3e%3c/svg%3e") 
+    no-repeat right 12px center / 16px;
+  color: #000; /* ЧЁРНЫЙ текст */
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+}
+
+select:focus {
+  outline: none;
+  border-color: #d90429;
+  box-shadow: 0 0 0 3px rgba(217, 4, 41, 0.2);
+}
+
+/* Кнопка музыки */
+#musicToggle {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 20;
+  background: rgba(0, 0, 0, 0.5);
+  color: white;
+  border: none;
+  border-radius: 30px;
+  padding: 8px 16px;
+  font-family: 'Mountains of Christmas', cursive;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+}
+
+/* Снег */
+.snowflakes {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.snowflake {
+  position: absolute;
+  color: #fff;
+  font-size: 1.5em;
+  text-shadow: 0 0 5px rgba(255, 255, 255, 0.8);
+  user-select: none;
+  animation: fall linear infinite;
+}
+
+.snowflake:nth-child(1) { left: 10%; animation-duration: 10s; font-size: 1.2em; opacity: 0.9; }
+.snowflake:nth-child(2) { left: 20%; animation-duration: 12s; font-size: 1.8em; opacity: 0.7; }
+.snowflake:nth-child(3) { left: 30%; animation-duration: 8s;  font-size: 1.4em; opacity: 0.85; }
+.snowflake:nth-child(4) { left: 40%; animation-duration: 11s; font-size: 1.1em; opacity: 0.8; }
+.snowflake:nth-child(5) { left: 50%; animation-duration: 9s;  font-size: 1.6em; opacity: 0.75; }
+.snowflake:nth-child(6) { left: 60%; animation-duration: 13s; font-size: 1.3em; opacity: 0.9; }
+.snowflake:nth-child(7) { left: 70%; animation-duration: 10s; font-size: 1.5em; opacity: 0.8; }
+.snowflake:nth-child(8) { left: 80%; animation-duration: 12s; font-size: 1.2em; opacity: 0.85; }
+.snowflake:nth-child(9) { left: 90%; animation-duration: 9s;  font-size: 1.7em; opacity: 0.7; }
+
+@keyframes fall {
+  to {
+    transform: translateY(100vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* Ёлка */
+.scene-left {
+  position: absolute;
+  bottom: 170px;
+  left: 20px;
+  max-width: 150px;
+  z-index: 2;
+}
+
+.tree-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.tree {
+  position: relative;
+  width: 100px;
+  margin-bottom: 16px;
+}
+
+.branch {
+  width: 0;
+  height: 0;
+  border-left: 40px solid transparent;
+  border-right: 40px solid transparent;
+  position: absolute;
+  left: -40px;
+}
+
+.branch-top { border-bottom: 60px solid #2e8b57; top: 0; }
+.branch-middle { border-bottom: 70px solid #228B22; top: 45px; }
+.branch-bottom { border-bottom: 80px solid #006400; top: 100px; }
+
+.trunk {
+  width: 20px;
+  height: 30px;
+  background: #8B4513;
+  position: absolute;
+  top: 175px;
+  left: -10px;
+  border-radius: 3px;
+}
+
+.star {
+  position: absolute;
+  top: -30px;
+  left: -12px;
+  font-size: 28px;
+  color: gold;
+  text-shadow: 0 0 8px rgba(255, 215, 0, 0.8);
+  animation: pulseStar 2s infinite alternate;
+  z-index: 5;
+}
+
+@keyframes pulseStar {
+  from { transform: scale(1); opacity: 0.9; }
+  to { transform: scale(1.2); opacity: 1; }
+}
+
+.light {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  animation: twinkle 2s infinite;
+}
+
+.light-1 { top: 30px; left: -30px; animation-delay: 0s; background: #ff5252; }
+.light-2 { top: 50px; left: 20px;  animation-delay: 0.3s; background: #4caf50; }
+.light-3 { top: 80px; left: -25px; animation-delay: 0.6s; background: #2196f3; }
+.light-4 { top: 100px; left: 25px; animation-delay: 0.9s; background: #ffeb3b; }
+.light-5 { top: 130px; left: -20px; animation-delay: 1.2s; background: #9c27b0; }
+.light-6 { top: 150px; left: 30px; animation-delay: 1.5s; background: #ff9800; }
+.light-7 { top: 60px; left: -10px; animation-delay: 0.4s; background: #00bcd4; }
+.light-8 { top: 120px; left: 10px; animation-delay: 1.1s; background: #e91e63; }
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.4; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.1); box-shadow: 0 0 8px currentColor; }
+}
+
+.gifts {
+  display: flex;
+  gap: 10px;
+}
+
+.gift {
+  position: relative;
+  bottom: -170px;
+  left: -20px;
+  width: 36px;
+  height: 26px;
+  border-radius: 4px;
+  box-shadow: 0 3px 5px rgba(0,0,0,0.3), inset 0 0 0 2px rgba(255,255,255,0.7);
+}
+
+.gift::before,
+.gift::after {
+  content: '';
+  position: absolute;
+  background: #fff;
+}
+
+.gift::before {
+  width: 100%;
+  height: 3px;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+}
+
+.gift::after {
+  width: 7px;
+  height: 7px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 2px;
+}
+
+.gift-1 { background: #e91e63; }
+.gift-2 { background: #2196f3; }
+.gift-3 { background: #4caf50; }
+
+.gift-1::after { background: #e91e63; }
+.gift-2::after { background: #2196f3; }
+.gift-3::after { background: #4caf50; }
+
+/* Камин */
+.scene-right {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.fireplace {
+  position: relative;
+  width: 120px;
+  height: 90px;
+  margin-bottom: 10px;
+}
+
+.fireplace-shelf {
+  position: absolute;
+  top: 20px;
+  left: -10px;
+  width: 140px;
+  height: 14px;
+  background: #5d4037;
+  border-radius: 4px 4px 0 0;
+  box-shadow: 0 -2px 4px rgba(0, 0, 0, 0.3);
+  display: flex;
+  justify-content: space-around;
+  padding: 0 8px;
+  z-index: 10;
+}
+
+.sock {
+  width: 16px;
+  height: 24px;
+  border-radius: 8px 8px 2px 2px;
+  position: relative;
+  transform: rotate(-5deg);
+}
+
+.sock::before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: 2px;
+  width: 12px;
+  height: 6px;
+  background: white;
+  border-radius: 2px;
+}
+
+.sock-1 { background: #e91e63; }
+.sock-2 { background: #2196f3; transform: rotate(0deg); }
+.sock-3 { background: #4caf50; transform: rotate(5deg); }
+
+.fireplace-hearth {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 120px;
+  height: 70px;
+  background: #2c1e17;
+  border-radius: 0 0 6px 6px;
+  box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.8);
+  z-index: 1;
+}
+
+.fire {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 50px;
+  height: 40px;
+  display: flex;
+  justify-content: center;
+  z-index: 2;
+}
+
+.flame {
+  position: absolute;
+  bottom: 0;
+  width: 16px;
+  height: 30px;
+  background: #ff5722;
+  border-radius: 50% 50% 0 0;
+  opacity: 0.8;
+  animation: flicker 1.5s infinite alternate;
+}
+
+.flame-1 {
+  left: 0;
+  height: 28px;
+  background: #ff9800;
+  animation-delay: 0s;
+}
+
+.flame-2 {
+  left: 12px;
+  height: 32px;
+  background: #ff5722;
+  animation-delay: 0.2s;
+}
+
+.flame-3 {
+  left: 24px;
+  height: 30px;
+  background: #f44336;
+  animation-delay: 0.4s;
+}
+
+@keyframes flicker {
+  0%, 100% { opacity: 0.6; transform: scaleY(1); }
+  50% { opacity: 1; transform: scaleY(1.1) translateX(1px); }
+}
+
+.fireplace-smoke {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: -100px;
+}
+
+.smoke {
+  width: 26px;
+  height: 26px;
+  background: rgba(210, 210, 210, 0.2);
+  border-radius: 50%;
+  margin-bottom: 8px;
+  animation: riseSmoke 8s infinite ease-in;
+}
+
+.smoke:nth-child(1) { animation-delay: 0s; width: 20px; height: 20px; background: rgba(220,220,220,0.15); }
+.smoke:nth-child(2) { animation-delay: 2.5s; width: 24px; height: 24px; background: rgba(210,210,210,0.2); }
+.smoke:nth-child(3) { animation-delay: 5s; width: 28px; height: 28px; background: rgba(200,200,200,0.25); }
+
+@keyframes riseSmoke {
+  0% {
+    transform: translateY(0) translateX(0);
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(-100vh) translateX(0);
+    opacity: 0;
+  }
+}
+
+/* Подпись */
+#signature {
+  font-size: 1.1rem;
+  text-align: center;
+  margin-top: 20px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.4);
+  color: rgba(255, 255, 255, 0.8);
+  cursor: pointer;
+  user-select: none;
+  transition: filter 0.3s ease, opacity 0.3s;
+}
+
+/* .blurred {
+  filter: blur(4px);
+}
+
+#signature:not(.blurred) {
+  filter: blur(0);
+  background: rgba(0, 0, 0, 0.6);
+  color: white;
+  font-weight: bold;
+} */
+
+/* Мобильные */
+@media (max-width: 650px) {
+  .scene-left,
+  .scene-right {
+    display: none;
+  }
+}
